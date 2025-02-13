@@ -1,5 +1,3 @@
-# Installation
-
 hideDot can be installed using Homebrew:
 
 ```bash
