@@ -2,9 +2,9 @@ Welcome to the hideDot wiki! hideDot is a blazing fast dotFiles manager written 
 
 ## Quick Navigation
 
-- [Installation](Installation)
-- [Configuration Guide](Configuration-Guide)
-- [Usage Examples](Usage-Examples)
-- [Features](Features)
 - [Command Line Options](Command-Line-Options)
+- [Configuration Guide](Configuration-Guide)
+- [Features](Features)
+- [Installation](Installation)
 - [Troubleshooting](Troubleshooting)
+- [Usage Examples](Usage-Examples)
