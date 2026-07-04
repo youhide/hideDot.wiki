@@ -4,23 +4,18 @@ hideDot can be installed using Homebrew:
 
 ```bash
 brew tap youhide/homebrew-youhide
-brew install --cask hidedot
+brew install hidedot
 ```
 
-> hideDot is distributed as a Homebrew **cask** (pre-compiled binary). Older
-> releases used a formula — see [Upgrading](#upgrading-from-an-older-version)
-> below if you installed before the switch.
-
-## Upgrading from an older version
-
-If you first installed hideDot when it was published as a Homebrew **formula**
-(`brew install hidedot`), a normal `brew upgrade` may not switch you to the cask
-automatically. If it doesn't, migrate manually:
-
-```bash
-brew uninstall hidedot
-brew install --cask hidedot
-```
+> **Untrusted tap?** Recent Homebrew versions require you to trust third-party
+> taps before the first install. If you see
+> `Refusing to load formula ... from untrusted tap`, approve the tap once with:
+>
+> ```bash
+> brew trust youhide/youhide
+> ```
+>
+> Then re-run `brew install hidedot`. This is a one-time step per machine.
 
 ## From Source
 
