@@ -22,6 +22,8 @@
 
 ## Subcommands
 
+- **init**: Create a starter config file to get going quickly
+- **adopt**: Move an existing file/dir into the dotfiles dir and symlink it back
 - **link**: Create symlinks from config (default command)
 - **status**: Show status of all symlinks with health indicators
 - **unlink**: Remove symlinks with optional backup restoration

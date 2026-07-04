@@ -16,6 +16,8 @@ hideDot supports the following command line options:
 
 | Command | Description |
 |---------|-------------|
+| `init` | Create a starter `hidedot.conf.yaml` (use `--force` to overwrite) |
+| `adopt <path>` | Move an existing file/dir into the dotfiles dir and replace it with a symlink |
 | `link` | Create symlinks from config (default) |
 | `status` | Show status of all symlinks (OK, MISSING, BROKEN, MISMATCH) |
 | `unlink` | Remove symlinks (use `--restore` to restore backups) |
@@ -25,6 +27,12 @@ hideDot supports the following command line options:
 ## Example Usage
 
 ```bash
+# Scaffold a starter config in the current directory
+hidedot init
+
+# Adopt an existing file: move it into the dotfiles dir and symlink it back
+hidedot adopt ~/.zshrc
+
 # Use default config file (runs link command)
 hidedot
 
