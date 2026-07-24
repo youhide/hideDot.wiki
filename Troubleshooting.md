@@ -25,14 +25,25 @@
 - Verify template syntax: `{{ .Variable }}`
 - Available variables: Hostname, Username, HomeDir, OS, Arch, Date
 - Use `--verbose` to see expanded values
+- A misspelled variable is a hard error (`can't evaluate field ... in type
+  main.TemplateData`) — the field name in the message is the one to fix
+- If your config contains a literal `{{` meant for another tool, hideDot warns that the
+  file isn't a valid template and uses it verbatim
 
 ### 6. Backup Not Created
-- Check if `backup: true` is set in defaults
-- Verify you're not using `--no-backup` flag
-- Backups are stored in `~/.hidedot-backups/`
+- Backups are on by default; only `backup: false` or `--no-backup` disables them
+- Backups are stored in `~/.hidedot-backups/`, one current copy per original path
+- Already-symlinked targets are skipped: there is nothing of your own to save
+- If a backup fails, hideDot refuses to overwrite the file and reports an error rather
+  than destroying something it cannot restore
 
-### 7. Restore Not Working
-- Ensure backups exist: `hidedot backup list`
+### 7. A Symlink Disappeared
+- Only `remove_duplicates: true` deletes symlinks, and it never touches targets declared
+  in your config. If a link vanished, check whether that setting is on and whether the
+  path is actually declared
+
+### 8. Restore Not Working
+- Ensure backups exist: `hidedot backup list` shows the original path of each backup
 - Use `hidedot unlink --restore` to restore
 - Check backup directory permissions
 

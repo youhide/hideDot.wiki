@@ -1,3 +1,35 @@
+## Getting Started From Existing Dotfiles
+
+`adopt` is the quickest way in: point it at files you already have and it moves them into
+your dotfiles repo, symlinks them back, and writes the config entries for you.
+
+```bash
+mkdir ~/dotfiles && cd ~/dotfiles
+hidedot init
+hidedot adopt ~/.zshrc ~/.gitconfig ~/.config/nvim
+hidedot status
+```
+
+That leaves a repo laid out like the paths it adopted, with the leading dots dropped:
+
+```
+~/dotfiles
+├── hidedot.conf.yaml
+├── zshrc              <- was ~/.zshrc
+├── gitconfig          <- was ~/.gitconfig
+└── config
+    └── nvim           <- was ~/.config/nvim
+```
+
+Use `--to` when you want a different layout, and `--no-config` when you'd rather paste the
+entry yourself:
+
+```bash
+hidedot adopt ~/.zshrc --to zsh/zshrc
+hidedot adopt ~/.zshrc --no-config
+hidedot adopt ~/.zshrc --dry-run   # preview the move and the resulting config
+```
+
 ## Basic Usage
 
 ```bash

@@ -7,7 +7,7 @@ hideDot uses a YAML configuration file (default: `hidedot.conf.yaml`) to manage 
     link:
       relink: true   # Replace incorrect symlinks
       force: true    # Remove existing files/directories
-      backup: true   # Enable automatic backups
+      backup: true   # Automatic backups (on unless set to false)
   
   profile: personal  # Optional: profile name for filtering
   
@@ -44,10 +44,27 @@ hideDot uses a YAML configuration file (default: `hidedot.conf.yaml`) to manage 
 ```yaml
 defaults:
   link:
-    relink: true   # Replace incorrect symlinks
-    force: true    # Remove existing files/directories
-    backup: true   # Create backups before overwriting
+    relink: true              # Replace incorrect symlinks
+    force: true               # Remove existing files/directories
+    backup: true              # Create backups before overwriting
+    remove_duplicates: false  # Delete other symlinks pointing at the same source
 ```
+
+| Key | Default when omitted | Effect |
+|-----|----------------------|--------|
+| `relink` | `false` | Replace a symlink that points somewhere else |
+| `force` | `false` | Replace a target that is not a symlink at all |
+| `backup` | **`true`** | Copy the target to `~/.hidedot-backups` before replacing it |
+| `remove_duplicates` | `false` | Delete *other* symlinks in the target's directory that point at the same source |
+
+Note that `backup` is the one key that defaults to *on*: leaving it out of a `defaults`
+block keeps backups enabled. Only `backup: false` or `--no-backup` turns them off, and if
+a backup cannot be written hideDot leaves the original file in place rather than
+overwriting something it cannot restore.
+
+`remove_duplicates` deletes files, so it is off unless you ask for it. Targets declared
+anywhere in your config are never removed by it — pointing two entries at the same source
+(`~/.bashrc` and `~/.bash_profile`, for instance) is a supported setup.
 
 ### Profile Section
 

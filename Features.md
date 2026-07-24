@@ -17,13 +17,17 @@
 - **Dry Run Mode**: Preview changes without making them using `--dry-run`
 - **Path Verification**: Checks for existence and type (file/directory) before operations
 - **Error Handling**: Comprehensive error checking and reporting
-- **Automatic Backups**: Files are backed up before being overwritten (configurable)
+- **Automatic Backups**: Files are backed up before being overwritten. Backups are on
+  unless you explicitly set `backup: false` or pass `--no-backup`, and hideDot refuses to
+  overwrite a file whose backup could not be made
 - **Backup Restoration**: Restore original files when unlinking
+- **Meaningful Exit Codes**: A run with any failure exits `1`, so scripts and CI can react
 
 ## Subcommands
 
 - **init**: Create a starter config file to get going quickly
-- **adopt**: Move an existing file/dir into the dotfiles dir and symlink it back
+- **adopt**: Move existing files/dirs into the dotfiles dir, symlink them back and write
+  the matching entries into your config, comments intact
 - **link**: Create symlinks from config (default command)
 - **status**: Show status of all symlinks with health indicators
 - **unlink**: Remove symlinks with optional backup restoration
