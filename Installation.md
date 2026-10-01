@@ -3,8 +3,7 @@
 hideDot can be installed using Homebrew:
 
 ```bash
-brew tap youhide/homebrew-youhide
-brew install hidedot
+brew install youhide/tap/hidedot
 ```
 
 > **Untrusted tap?** Recent Homebrew versions require you to trust third-party
@@ -12,7 +11,7 @@ brew install hidedot
 > `Refusing to load formula ... from untrusted tap`, approve the tap once with:
 >
 > ```bash
-> brew trust youhide/youhide
+> brew trust youhide/tap
 > ```
 >
 > Then re-run `brew install hidedot`. This is a one-time step per machine.
